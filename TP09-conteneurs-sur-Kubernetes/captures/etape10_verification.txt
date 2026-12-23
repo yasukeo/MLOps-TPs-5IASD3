@@ -1,0 +1,11 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> docker run -d --name fraude -p 8000:8000 fraude-api:1.0; Start-Sleep 3
+cba6753c50fd059d0173d17b75cd060fda846b11a51fde9915b7be7a18d12301
+
+PS C:\...\MLFlow\tp9\fraude-api> Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -ContentType "application/json" -Body '{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}'
+
+fraude probabilite version hote        
+------ ----------- ------- ----        
+  True      0.8899 1.0     cba6753c50fd
+
+PS C:\...\MLFlow\tp9\fraude-api> docker rm -f fraude
+fraude

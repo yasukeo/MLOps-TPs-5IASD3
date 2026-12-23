@@ -1,0 +1,29 @@
+================================================================================
+TRACE 1 : APPEL HTTP REUSSI (VALIDE)
+================================================================================
+Commande curl :
+curl.exe -i -X POST http://127.0.0.1:8000/invocations \
+  -H "Content-Type: application/json" \
+  -d '{"dataframe_records": [{"montant": 8500.0, "anciennete": 3, "freq_24h": 9, "nuit": 1}]}'
+
+Reponse HTTP :
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 20
+
+{"predictions": [1]}
+
+================================================================================
+TRACE 2 : APPEL HTTP INVALIDE (COLONNES MANQUANTES REJETEES PAR LA SIGNATURE)
+================================================================================
+Commande curl :
+curl.exe -i -X POST http://127.0.0.1:8000/invocations \
+  -H "Content-Type: application/json" \
+  -d '{"dataframe_records": [{"montant": 8500.0, "anciennete": 3}]}'
+
+Reponse HTTP :
+HTTP/1.1 400 Bad Request
+content-type: application/json
+content-length: 442
+
+{"error_code": "INVALID_PARAMETER_VALUE", "message": "Failed to predict data '   montant  anciennete\n0   8500.0           3'. \nError: Failed to enforce schema of data '   montant  anciennete\n0   8500.0           3' with schema '['montant': double (required), 'anciennete': long (required), 'freq_24h': long (required), 'nuit': long (required)]'. Error: Model is missing inputs ['freq_24h', 'nuit'].", "sqlstate": "KAM01", "error_class": "SCHEMA_ENFORCEMENT_FAILED"}

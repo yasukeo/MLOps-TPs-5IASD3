@@ -1,0 +1,40 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl set image deployment/fraude-api api=fraude-api:2.1
+deployment.apps/fraude-api image updated
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl rollout status deployment/fraude-api --timeout=40s
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl get pods
+NAME                          READY   STATUS    RESTARTS      AGE
+client                        1/1     Running   0             47s
+fraude-api-5646748c6d-79c77   1/1     Running   0             4m1s
+fraude-api-5646748c6d-slqdr   1/1     Running   0             4m12s
+fraude-api-5d84bf5589-krgmv   0/1     Error     2 (34s ago)   41s
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl logs NOM_DU_POD_EN_ERREUR | Select-Object -Last 4
+(NOM_DU_POD_EN_ERREUR = fraude-api-5d84bf5589-krgmv)
+  File "/usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py", line 741, in load
+    with open(filename, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'models/modele.pkl'
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl rollout undo deployment/fraude-api       # retour a la version precedente
+deployment.apps/fraude-api rolled back
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl rollout status deployment/fraude-api
+deployment "fraude-api" successfully rolled out
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl get pods
+NAME                          READY   STATUS        RESTARTS      AGE
+client                        1/1     Running       0             47s
+fraude-api-5646748c6d-79c77   1/1     Running       0             4m1s
+fraude-api-5646748c6d-slqdr   1/1     Running       0             4m12s
+fraude-api-5d84bf5589-krgmv   0/1     Terminating   2 (34s ago)   41s
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+5         <none>
+6         <none>

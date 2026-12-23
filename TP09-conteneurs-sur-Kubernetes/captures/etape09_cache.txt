@@ -1,0 +1,68 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> Add-Content api\main.py "# modification"
+
+
+PS C:\...\MLFlow\tp9\fraude-api> docker build -t fraude-api:1.1 .        # bon ordre (sortie filtree : etapes + duree)
+#1 DONE 0.0s
+#2 DONE 0.2s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 DONE 0.1s
+#6 [2/6] WORKDIR /app
+#6 CACHED
+#7 [3/6] COPY requirements.txt .
+#7 CACHED
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/6] COPY api/ ./api/
+#9 DONE 0.1s
+#10 [6/6] COPY models/ ./models/
+#10 DONE 0.2s
+#11 DONE 0.9s
+[+] Building 2.9s  (duree totale mesuree)
+
+PS C:\...\MLFlow\tp9\fraude-api> Set-Content -Encoding ascii Dockerfile.mauvais (FROM / WORKDIR / COPY . . / RUN pip install / CMD)
+
+
+PS C:\...\MLFlow\tp9\fraude-api> Get-Content Dockerfile.mauvais
+FROM python:3.12-slim
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+PS C:\...\MLFlow\tp9\fraude-api> docker build -f Dockerfile.mauvais -t fraude-api:mauvais .   # premiere fois
+#1 DONE 0.0s
+#2 DONE 0.1s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 [1/4] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 DONE 0.1s
+#6 [2/4] WORKDIR /app
+#6 CACHED
+#4 DONE 0.0s
+#7 [3/4] COPY . .
+#7 DONE 0.1s
+#8 [4/4] RUN pip install --no-cache-dir -r requirements.txt
+#8 DONE 52.2s
+#9 DONE 15.4s
+[+] Building 68.8s  (duree totale mesuree)
+
+PS C:\...\MLFlow\tp9\fraude-api> Add-Content api\main.py "# modification 2"
+
+
+PS C:\...\MLFlow\tp9\fraude-api> docker build -f Dockerfile.mauvais -t fraude-api:mauvais .   # apres modification
+#1 DONE 0.0s
+#2 DONE 0.1s
+#3 DONE 0.0s
+#4 [1/4] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#4 DONE 0.1s
+#5 DONE 0.0s
+#6 [2/4] WORKDIR /app
+#6 CACHED
+#7 [3/4] COPY . .
+#7 DONE 0.7s
+#8 [4/4] RUN pip install --no-cache-dir -r requirements.txt
+#8 DONE 54.3s
+#9 DONE 16.3s
+[+] Building 72.4s  (duree totale mesuree)

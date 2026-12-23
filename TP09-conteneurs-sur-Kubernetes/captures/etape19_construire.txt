@@ -1,0 +1,27 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> Select-String -Path api\main.py -Pattern "^VERSION|joblib.load"     # VERSION 2.1 et chemin du modele FAUX
+
+api\main.py:7:VERSION = "2.1"                                  # version du service
+api\main.py:9:modele = joblib.load("models/modele.pkl")           # charge une seule fois, au demarrage
+
+PS C:\...\MLFlow\tp9\fraude-api> docker build -t fraude-api:2.1 .      # (sortie filtree)
+#1 DONE 0.0s
+#2 DONE 0.1s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 DONE 0.1s
+#6 [2/6] WORKDIR /app
+#6 CACHED
+#7 [3/6] COPY requirements.txt .
+#7 CACHED
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/6] COPY api/ ./api/
+#9 DONE 0.1s
+#10 [6/6] COPY models/ ./models/
+#10 DONE 0.2s
+#11 DONE 1.0s
+[+] Building 2.4s
+
+PS C:\...\MLFlow\tp9\fraude-api> kind load docker-image fraude-api:2.1 --name tp-mlops
+Image: "fraude-api:2.1" with ID "sha256:1f06501146aee085b08442c4a19ca591018146413c0df1cf7245d005e0330bba" not yet present on node "tp-mlops-control-plane", loading...

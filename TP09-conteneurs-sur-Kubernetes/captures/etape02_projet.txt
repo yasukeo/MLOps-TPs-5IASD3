@@ -1,0 +1,18 @@
+﻿PS C:\...\MLFlow\tp9> ..\tp8\.venv\Scripts\python.exe -c "import sklearn; print(sklearn.__version__)"
+1.9.1
+
+PS C:\...\MLFlow\tp9> New-Item -ItemType Directory -Force fraude-api\api, fraude-api\models | Out-Null
+
+
+PS C:\...\MLFlow\tp9> Copy-Item ..\tp8\models\model.pkl fraude-api\models
+
+
+PS C:\...\MLFlow\tp9> Get-ChildItem fraude-api\models
+
+
+    Directory: C:\Users\yasukeo\Desktop\MLFlow\tp9\fraude-api\models
+
+
+Mode                 LastWriteTime         Length Name                                                                                                          
+----                 -------------         ------ ----                                                                                                          
+-a----        11/13/2026  11:15 AM        8145241 model.pkl

@@ -1,0 +1,5 @@
+PS C:\...\MLFlow\tp10\tp10-api> docker run -d --name mauvais -p 8081:8000 fraude-api:mauvais
+5f97fc9bb5bb412a67a197e94033a7154a1b01b6511289f7855c509bdfe9c97b
+
+PS C:\...\MLFlow\tp10\tp10-api> docker run -d --name securisee -p 8082:8000 --env-file .env fraude-api:securisee
+daa96363401e0a779f2224981e8e4b6ba1d85e8a855d98851eedb7d143e2a439

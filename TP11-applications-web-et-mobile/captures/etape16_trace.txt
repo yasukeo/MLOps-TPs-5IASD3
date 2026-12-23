@@ -1,0 +1,14 @@
+PS C:\...\MLFlow\tp11-projet\api> docker logs fraude-tp11
+2026-12-23 12:07:07,339 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:49908 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-23 12:07:11,016 INFO prediction id=5262467b version=1.0.0 proba=0.8899 duree_ms=116.0
+INFO:     172.17.0.1:49908 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 12:07:12,103 INFO prediction id=e3f7808b version=1.0.0 proba=0.8899 duree_ms=22.1
+INFO:     172.17.0.1:49926 - "POST /v1/predict HTTP/1.1" 200 OK
+
+application mobile : modele 1.0.0 - ref. 5262467b
+site Django        : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference e3f7808b

@@ -1,0 +1,33 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl get pods                                     # AVANT : 4 pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-bzv7l   1/1     Running   0          7m12s
+fraude-api-7b597b698c-k9g6x   1/1     Running   0          7m12s
+fraude-api-7b597b698c-sbx2k   1/1     Running   0          3m56s
+fraude-api-7b597b698c-xjwrk   1/1     Running   0          3m56s
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl delete pod fraude-api-7b597b698c-bzv7l --wait=false
+pod "fraude-api-7b597b698c-bzv7l" deleted from default namespace
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl get pods                                     # juste apres
+NAME                          READY   STATUS              RESTARTS   AGE
+fraude-api-7b597b698c-6kgqq   0/1     ContainerCreating   0          1s
+fraude-api-7b597b698c-bzv7l   1/1     Terminating         0          7m13s
+fraude-api-7b597b698c-k9g6x   1/1     Running             0          7m13s
+fraude-api-7b597b698c-sbx2k   1/1     Running             0          3m57s
+fraude-api-7b597b698c-xjwrk   1/1     Running             0          3m57s
+
+PS C:\...\MLFlow\tp9\fraude-api> Start-Sleep 12; kubectl get pods                    # quelques secondes plus tard
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-6kgqq   1/1     Running   0          13s
+fraude-api-7b597b698c-k9g6x   1/1     Running   0          7m25s
+fraude-api-7b597b698c-sbx2k   1/1     Running   0          4m9s
+fraude-api-7b597b698c-xjwrk   1/1     Running   0          4m9s
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl scale deployment fraude-api --replicas=2   # on revient a 2 pods
+deployment.apps/fraude-api scaled
+
+PS C:\...\MLFlow\tp9\fraude-api> Start-Sleep 8; kubectl get pods
+NAME                          READY   STATUS      RESTARTS   AGE
+fraude-api-7b597b698c-k9g6x   1/1     Running     0          7m33s
+fraude-api-7b597b698c-sbx2k   1/1     Running     0          4m17s
+fraude-api-7b597b698c-xjwrk   0/1     Completed   0          4m17s

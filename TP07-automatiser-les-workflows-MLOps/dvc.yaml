@@ -1,0 +1,30 @@
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - data/transactions.csv
+    - src/preparer.py
+    params:
+    - preparation
+    outs:
+    - data/prepare
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - data/prepare/train.csv
+    - src/entrainer.py
+    params:
+    - entrainement
+    outs:
+    - models/model.pkl
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+    - data/prepare/test.csv
+    - models/model.pkl
+    - src/evaluer.py
+    outs:
+    - reports/confusion.png
+    metrics:
+    - reports/metrics.json:
+        cache: false

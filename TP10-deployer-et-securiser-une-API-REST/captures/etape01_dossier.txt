@@ -1,0 +1,18 @@
+﻿PS C:\...\MLFlow\tp10> New-Item -ItemType Directory -Force tp10-api\api, tp10-api\models, tp10-api\tests, tp10-api\attaques | Out-Null
+
+
+PS C:\...\MLFlow\tp10> Copy-Item ..\tp8\models\model.pkl tp10-api\models          # foret du TP 3 (via TP 8)
+
+
+PS C:\...\MLFlow\tp10> cd tp10-api
+
+
+PS C:\...\MLFlow\tp10\tp10-api> Get-ChildItem -Name
+api
+attaques
+models
+tests
+appel.py
+
+PS C:\...\MLFlow\tp10\tp10-api> python -c "import sklearn, joblib, pandas as pd; m = joblib.load('models/model.pkl'); print('scikit-learn', sklearn.__version__, '| P(Benali) =', round(m.predict_proba(pd.DataFrame([{'montant':1800.0,'anciennete':30,'freq_24h':4,'nuit':1}]))[0,1], 4))"
+scikit-learn 1.9.1 | P(Benali) = 0.8899

@@ -1,0 +1,5 @@
+﻿PS C:\...\MLFlow\tp10\tp10-api> python tests/charge.py http://localhost:8000/v1/predict 5 1        # via localhost : ~2 s perdues par connexion (IPv6 puis IPv4)
+5 requetes, 1 clients : 0 req/s, mediane 2081.8 ms, p95 2141.7 ms
+
+PS C:\...\MLFlow\tp10\tp10-api> python tests/charge.py http://127.0.0.1:8000/v1/predict 5 1        # via 127.0.0.1 : directement en IPv4
+5 requetes, 1 clients : 16 req/s, mediane 69.1 ms, p95 70.8 ms

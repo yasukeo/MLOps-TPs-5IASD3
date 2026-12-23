@@ -1,0 +1,23 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl scale deployment fraude-api --replicas=4
+deployment.apps/fraude-api scaled
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl get pods
+NAME                          READY   STATUS              RESTARTS   AGE
+fraude-api-7b597b698c-bzv7l   1/1     Running             0          3m16s
+fraude-api-7b597b698c-k9g6x   1/1     Running             0          3m16s
+fraude-api-7b597b698c-sbx2k   0/1     ContainerCreating   0          0s
+fraude-api-7b597b698c-xjwrk   0/1     ContainerCreating   0          0s
+
+PS C:\...\MLFlow\tp9\fraude-api> Start-Sleep 12; kubectl get pods                    # quelques secondes plus tard
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-bzv7l   1/1     Running   0          3m28s
+fraude-api-7b597b698c-k9g6x   1/1     Running   0          3m28s
+fraude-api-7b597b698c-sbx2k   1/1     Running   0          12s
+fraude-api-7b597b698c-xjwrk   0/1     Running   0          12s
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 6
+11:45:00 {'v1.0': 29} pods: 4 erreurs: 0
+11:45:02 {'v1.0': 30} pods: 4 erreurs: 0
+11:45:04 {'v1.0': 29} pods: 4 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-xjwrk': 31, 'fraude-api-7b597b698c-sbx2k': 19, 'fraude-api-7b597b698c-k9g6x': 26, 'fraude-api-7b597b698c-bzv7l': 12}
+pod "client" deleted from default namespace

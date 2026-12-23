@@ -1,0 +1,2 @@
+﻿PS C:\...\MLFlow\tp10\tp10-api> python tests/charge.py http://127.0.0.1:8000/v1/predict 400 20     # 1 processus
+400 requetes, 20 clients : 20 req/s, mediane 978.2 ms, p95 1243.8 ms

@@ -1,0 +1,14 @@
+PS C:\...\MLFlow\tp10\tp10-api>  # Terminal 1 (brouillon) : le journal contient la cle et le dossier du client
+2026-12-23 11:53:54,670 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-23 11:53:59,050 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:53840 - "POST /v1/predict HTTP/1.1" 200 OK
+
+PS C:\...\MLFlow\tp10\tp10-api>  # Terminal 2 (version securisee)
+2026-12-23 11:53:51,827 INFO prediction id=07a59f95 version=1.0.0 proba=0.8899 duree_ms=192.4
+2026-12-23 11:54:03,988 INFO prediction id=822ed57d version=1.0.0 proba=0.8899 duree_ms=17.7
+INFO:     127.0.0.1:53892 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52646 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52714 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+
+Codes HTTP du terminal 2 : 200 x62, 401 x14, 422 x7, 429 x42
+cle presente dans le journal securise : False

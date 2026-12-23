@@ -1,0 +1,12 @@
+PS C:\...\MLFlow\tp10\tp10-api> python attaques/inonder.py http://localhost:8001/v1/predict admin 100
+100 requetes en 4.7 s
+  HTTP 200 : 100
+
+PS C:\...\MLFlow\tp10\tp10-api> python attaques/inonder.py https://localhost:8443/v1/predict $CLE 100
+100 requetes en 3.8 s
+  HTTP 200 : 58
+  HTTP 429 : 42
+
+PS C:\...\MLFlow\tp10\tp10-api> python appel.py POST https://localhost:8443/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"35e63b26"}

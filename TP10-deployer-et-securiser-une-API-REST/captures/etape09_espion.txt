@@ -1,0 +1,25 @@
+PS C:\...\MLFlow\tp10\tp10-api> python attaques/espion.py 9001 8001
+espion en ecoute sur 9001, relaie vers 8001
+--- client -> serveur : 287 octets ---
+POST /v1/predict HTTP/1.1
+Host: localhost:9001
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+X-API-Key: admin
+Content-Length: 61
+Content-Type: application/json
+
+{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}
+
+PS C:\...\MLFlow\tp10\tp10-api> python attaques/espion.py 9443 8443
+espion en ecoute sur 9443, relaie vers 8443
+--- client -> serveur : 517 octets ---
+16 03 01 02 00 01 00 01 fc 03 03 e0 20 b4 e0 a0 f6 fe f7 76 cc 8b 21 f8 ...
+--- client -> serveur : 80 octets ---
+14 03 03 00 01 01 17 03 03 00 45 54 41 25 0d eb 10 6e 7b ed 7c 1d 3b e4 ...
+--- client -> serveur : 286 octets ---
+17 03 03 01 19 2d c7 5d 4d ec 82 32 af 36 4a 2d d5 3e b7 67 77 f5 00 db ...
+--- client -> serveur : 83 octets ---
+17 03 03 00 4e fa ec 91 59 43 8c 56 80 02 64 40 30 4b a6 d4 b6 1a 89 db ...

@@ -1,0 +1,5 @@
+PS C:\...\MLFlow\tp11-projet\api>  # terminal 1 : journal de l'API pendant les tests Django
+2026-12-23 11:58:53,655 INFO prediction id=6f39b424 version=1.0.0 proba=0.8899 duree_ms=61.7
+2026-12-23 11:59:21,470 INFO prediction id=d42f8b50 version=1.0.0 proba=0.8899 duree_ms=35.4
+2026-12-23 11:59:24,158 INFO prediction id=847853d0 version=1.0.0 proba=0.0000 duree_ms=22.3
+2026-12-23 11:59:26,467 INFO prediction id=fbc89d7e version=1.0.0 proba=1.0000 duree_ms=22.8

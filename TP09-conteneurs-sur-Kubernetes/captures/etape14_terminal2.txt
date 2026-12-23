@@ -1,0 +1,14 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> Invoke-RestMethod http://localhost:8080/health | ConvertTo-Json -Compress
+{"statut":"ok","version":"1.0","hote":"fraude-api-7b597b698c-bzv7l"}
+
+PS C:\...\MLFlow\tp9\fraude-api> $corps = '{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}'
+
+
+PS C:\...\MLFlow\tp9\fraude-api> Invoke-RestMethod -Method Post -Uri http://localhost:8080/predict -ContentType "application/json" -Body $corps | ConvertTo-Json -Compress
+{"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"fraude-api-7b597b698c-bzv7l"}
+
+PS C:\...\MLFlow\tp9\fraude-api> Invoke-RestMethod -Method Post -Uri http://localhost:8080/predict -ContentType "application/json" -Body $corps
+
+fraude probabilite version hote                       
+------ ----------- ------- ----                       
+  True      0.8899 1.0     fraude-api-7b597b698c-bzv7l

@@ -1,0 +1,23 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 40   # mise a jour SANS preStop
+17:05:08 {'v1.0': 28} pods: 2 erreurs: 0
+17:05:10 {'v1.0': 29} pods: 2 erreurs: 0
+17:05:12 {'v1.0': 27} pods: 2 erreurs: 0
+17:05:14 {'v1.0': 28} pods: 2 erreurs: 0
+17:05:16 {'v1.0': 28} pods: 2 erreurs: 0
+17:05:19 {'v1.0': 14} pods: 2 erreurs: 0
+17:05:21 {'v1.0': 28} pods: 2 erreurs: 0
+17:05:23 {'v1.0': 26} pods: 2 erreurs: 0
+17:05:25 {'v1.0': 21, 'v2.0': 2} pods: 3 erreurs: 1
+17:05:27 {'v2.0': 12, 'v1.0': 13} pods: 2 erreurs: 3
+17:05:29 {'v1.0': 10, 'v2.0': 19} pods: 2 erreurs: 0
+17:05:31 {'v2.0': 15, 'v1.0': 13} pods: 2 erreurs: 0
+17:05:33 {'v2.0': 17, 'v1.0': 10} pods: 2 erreurs: 0
+17:05:35 {'v2.0': 8, 'v1.0': 12} pods: 2 erreurs: 0
+17:05:37 {'v2.0': 8, 'v1.0': 10} pods: 3 erreurs: 1
+17:05:39 {'v2.0': 24} pods: 2 erreurs: 5
+17:05:41 {'v2.0': 26} pods: 2 erreurs: 0
+17:05:43 {'v2.0': 27} pods: 2 erreurs: 0
+17:05:45 {'v2.0': 25} pods: 2 erreurs: 0
+17:05:47 {'v2.0': 26} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7f5cc54f5f-j46gp': 109, 'fraude-api-7f5cc54f5f-nrcrd': 188, 'fraude-api-7f6f78cf46-7znlc': 141, 'fraude-api-7f6f78cf46-csmjt': 68}
+pod "client" deleted from default namespace

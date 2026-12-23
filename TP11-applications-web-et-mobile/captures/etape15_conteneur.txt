@@ -1,0 +1,9 @@
+PS C:\...\MLFlow\tp11-projet\api> docker run -d --name fraude-tp11 -p 8010:8000 --env-file .env fraude-api:tp11
+81b3c3f9ac09904707920e8c712352e53d6e6ce734ff084a67b225e67742d2d4
+
+PS C:\...\MLFlow\tp11-projet\api> docker ps --format "{{.Names}}  {{.Status}}  {{.Ports}}"
+fraude-tp11  Up 6 seconds  0.0.0.0:8010->8000/tcp, [::]:8010->8000/tcp
+
+PS C:\...\MLFlow\tp11-projet\api> python appel.py POST http://localhost:8010/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"a11e545c"}

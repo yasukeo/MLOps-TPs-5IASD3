@@ -1,0 +1,38 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> Get-ChildItem -Recurse -File -Force | Select-Object @{n='Fichier';e={Resolve-Path -Relative $_.FullName}}, Length
+
+Fichier             Length
+-------             ------
+.dockerignore           28
+.\Dockerfile           484
+.\requirements.txt      81
+.\api\client.py       1134
+.\api\main.py          943
+.\models\model.pkl 8145241
+
+PS C:\...\MLFlow\tp9\fraude-api> Get-Content Dockerfile
+# 1. Image de depart : Python 3.12, version legere
+FROM python:3.12-slim
+# 2. Dossier de travail dans l'image
+WORKDIR /app
+# 3. Les bibliotheques d'abord (elles changent rarement)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+# 4. Puis le code et le modele (ils changent souvent)
+COPY api/ ./api/
+COPY models/ ./models/
+# 5. Le port du service et la commande de demarrage
+EXPOSE 8000
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+PS C:\...\MLFlow\tp9\fraude-api> Get-Content .dockerignore
+.venv
+data
+__pycache__
+.git
+
+PS C:\...\MLFlow\tp9\fraude-api> Get-Content requirements.txt
+fastapi==0.162.0
+uvicorn==0.54.0
+scikit-learn==1.9.1
+pandas==3.1.0
+joblib==1.6.0

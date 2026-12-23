@@ -1,0 +1,14 @@
+PS C:\...\MLFlow\tp10\tp10-api> docker rm -f mauvais securisee
+mauvais
+securisee
+
+PS C:\...\MLFlow\tp10\tp10-api> docker rmi fraude-api:mauvais
+Untagged: fraude-api:mauvais
+Deleted: sha256:05e8307653c6456e840754e0223bf8ac9684c477ef1e335d6c2b02c267c1cadd
+
+PS C:\...\MLFlow\tp10\tp10-api> docker images fraude-api
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0         ae74a57c6a71        691MB          157MB   U    
+fraude-api:2.0         2aeef85f7bef        691MB          157MB        
+fraude-api:2.1         5dda7dab560a        691MB          157MB        
+fraude-api:securisee   69dda2febe24        691MB          157MB

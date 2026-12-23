@@ -1,0 +1,316 @@
+[
+  {
+    "id": "f1_onglet",
+    "type": "tab",
+    "label": "Réentraîner d'un clic",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "f1_inject",
+    "type": "inject",
+    "z": "f1_onglet",
+    "name": "Lancer le réentraînement",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "f1_http"
+      ]
+    ]
+  },
+  {
+    "id": "f1_http",
+    "type": "http request",
+    "z": "f1_onglet",
+    "name": "Prefect : créer une exécution",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:4200/api/deployments/87847b17-f84a-4512-a657-bec3595bfb34/create_flow_run",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 300,
+    "y": 160,
+    "wires": [
+      [
+        "f1_resume"
+      ]
+    ]
+  },
+  {
+    "id": "f1_resume",
+    "type": "change",
+    "z": "f1_onglet",
+    "name": "Résumé",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "'Exécution ' & payload.name & ' créée, état : ' & payload.state.name",
+        "tot": "jsonata"
+      }
+    ],
+    "x": 480,
+    "y": 100,
+    "wires": [
+      [
+        "f1_debug"
+      ]
+    ]
+  },
+  {
+    "id": "f1_debug",
+    "type": "debug",
+    "z": "f1_onglet",
+    "name": "Réponse de Prefect",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 660,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "f2_onglet",
+    "type": "tab",
+    "label": "Surveiller le modèle",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "f2_inject",
+    "type": "inject",
+    "z": "f2_onglet",
+    "name": "Toutes les 10 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "10",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"dataframe_records\": [{\"montant\": 8500.0, \"anciennete\": 3, \"freq_24h\": 9, \"nuit\": 1}]}",
+    "payloadType": "json",
+    "x": 140,
+    "y": 140,
+    "wires": [
+      [
+        "f2_http"
+      ]
+    ]
+  },
+  {
+    "id": "f2_http",
+    "type": "http request",
+    "z": "f2_onglet",
+    "name": "Modèle : /invocations",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8101/invocations",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 340,
+    "y": 140,
+    "wires": [
+      [
+        "f2_switch"
+      ]
+    ]
+  },
+  {
+    "id": "f2_switch",
+    "type": "switch",
+    "z": "f2_onglet",
+    "name": "Fraude prédite ?",
+    "property": "payload.predictions[0]",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "1",
+        "vt": "num"
+      },
+      {
+        "t": "eq",
+        "v": "0",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 540,
+    "y": 140,
+    "wires": [
+      [
+        "f2_alerte_msg"
+      ],
+      [
+        "f2_normal"
+      ]
+    ]
+  },
+  {
+    "id": "f2_alerte_msg",
+    "type": "change",
+    "z": "f2_onglet",
+    "name": "Message d'alerte",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Transaction suspecte : 8500 MAD la nuit",
+        "tot": "str"
+      }
+    ],
+    "x": 740,
+    "y": 100,
+    "wires": [
+      [
+        "f2_alerte_fraude"
+      ]
+    ]
+  },
+  {
+    "id": "f2_alerte_fraude",
+    "type": "debug",
+    "z": "f2_onglet",
+    "name": "Alerte fraude",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 930,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "f2_normal",
+    "type": "debug",
+    "z": "f2_onglet",
+    "name": "Transaction normale",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 750,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "f2_catch",
+    "type": "catch",
+    "z": "f2_onglet",
+    "name": "Erreur d'appel",
+    "scope": [
+      "f2_http"
+    ],
+    "uncaught": false,
+    "x": 140,
+    "y": 280,
+    "wires": [
+      [
+        "f2_horodater"
+      ]
+    ]
+  },
+  {
+    "id": "f2_horodater",
+    "type": "change",
+    "z": "f2_onglet",
+    "name": "Horodater l'incident",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$now() & ' ALERTE service du modele indisponible : ' & error.message",
+        "tot": "jsonata"
+      }
+    ],
+    "x": 360,
+    "y": 280,
+    "wires": [
+      [
+        "f2_alerte_service",
+        "f2_fichier"
+      ]
+    ]
+  },
+  {
+    "id": "f2_alerte_service",
+    "type": "debug",
+    "z": "f2_onglet",
+    "name": "Alerte service",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 590,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "f2_fichier",
+    "type": "file",
+    "z": "f2_onglet",
+    "name": "reports/alertes.log",
+    "filename": "C:\\Users\\yasukeo\\Desktop\\MLFlow\\tp7\\reports\\alertes.log",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "x": 600,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  }
+]

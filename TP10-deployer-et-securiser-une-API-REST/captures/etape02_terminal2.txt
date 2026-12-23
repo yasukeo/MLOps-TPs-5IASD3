@@ -1,0 +1,7 @@
+﻿PS C:\...\MLFlow\tp10\tp10-api> uvicorn fastapi_app:app --port 8000
+INFO:     Started server process [460]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52208 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52217 - "POST /predict HTTP/1.1" 422 Unprocessable Content

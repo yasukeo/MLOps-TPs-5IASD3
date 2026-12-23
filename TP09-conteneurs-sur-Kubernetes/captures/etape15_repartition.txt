@@ -1,0 +1,10 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+11:43:55 {'v1.0': 29} pods: 2 erreurs: 0
+11:43:57 {'v1.0': 31} pods: 2 erreurs: 0
+11:43:59 {'v1.0': 30} pods: 2 erreurs: 0
+11:44:01 {'v1.0': 31} pods: 2 erreurs: 0
+11:44:03 {'v1.0': 30} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-k9g6x': 66, 'fraude-api-7b597b698c-bzv7l': 85}
+pod "client" deleted from default namespace

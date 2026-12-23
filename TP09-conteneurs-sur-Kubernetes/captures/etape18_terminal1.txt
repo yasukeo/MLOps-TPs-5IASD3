@@ -1,0 +1,22 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 40
+11:50:57 {'v1.0': 23} pods: 2 erreurs: 0
+11:51:00 {'v1.0': 20} pods: 2 erreurs: 0
+11:51:02 {'v1.0': 31} pods: 2 erreurs: 0
+11:51:04 {'v1.0': 31} pods: 2 erreurs: 0
+11:51:06 {'v1.0': 31} pods: 2 erreurs: 0
+11:51:08 {'v1.0': 30} pods: 2 erreurs: 0
+11:51:10 {'v1.0': 30} pods: 2 erreurs: 0
+11:51:13 {'v1.0': 26} pods: 2 erreurs: 0
+11:51:15 {'v1.0': 18, 'v2.0': 12} pods: 3 erreurs: 0
+11:51:17 {'v2.0': 9, 'v1.0': 21} pods: 2 erreurs: 0
+11:51:19 {'v1.0': 15, 'v2.0': 15} pods: 2 erreurs: 0
+11:51:21 {'v2.0': 10, 'v1.0': 20} pods: 2 erreurs: 0
+11:51:23 {'v1.0': 15, 'v2.0': 14} pods: 2 erreurs: 0
+11:51:25 {'v1.0': 7, 'v2.0': 22} pods: 3 erreurs: 0
+11:51:27 {'v2.0': 30} pods: 2 erreurs: 0
+11:51:29 {'v2.0': 30} pods: 2 erreurs: 0
+11:51:31 {'v2.0': 30} pods: 2 erreurs: 0
+11:51:34 {'v2.0': 31} pods: 2 erreurs: 0
+11:51:36 {'v2.0': 31} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-k9g6x': 217, 'fraude-api-7b597b698c-sbx2k': 101, 'fraude-api-5646748c6d-slqdr': 145, 'fraude-api-5646748c6d-79c77': 89}
+pod "client" deleted from default namespace

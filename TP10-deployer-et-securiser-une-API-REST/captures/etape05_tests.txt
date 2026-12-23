@@ -1,0 +1,11 @@
+﻿PS C:\...\MLFlow\tp10\tp10-api> python -m pytest -q
+.....                                                                    [100%]
+5 passed in 4.29s
+
+PS C:\...\MLFlow\tp10\tp10-api> python -m pytest -v
+tests/test_api.py::test_health PASSED                                    [ 20%]
+tests/test_api.py::test_prediction_benali PASSED                         [ 40%]
+tests/test_api.py::test_montant_negatif PASSED                           [ 60%]
+tests/test_api.py::test_champ_manquant PASSED                            [ 80%]
+tests/test_api.py::test_champ_inconnu PASSED                             [100%]
+============================== 5 passed in 4.30s ==============================

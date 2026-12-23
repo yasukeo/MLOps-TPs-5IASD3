@@ -1,0 +1,21 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> docker ps
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+fc37152b7e27   fraude-api:1.0   "uvicorn api.main:ap…"   6 minutes ago   Up 6 minutes   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   fraude
+
+PS C:\...\MLFlow\tp9\fraude-api> Invoke-RestMethod http://localhost:8000/health
+
+statut version hote        
+------ ------- ----        
+ok     1.0     fc37152b7e27
+
+PS C:\...\MLFlow\tp9\fraude-api> $corps = '{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}'
+
+
+PS C:\...\MLFlow\tp9\fraude-api> Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -ContentType "application/json" -Body $corps
+
+fraude probabilite version hote        
+------ ----------- ------- ----        
+  True      0.8899 1.0     fc37152b7e27
+
+PS C:\...\MLFlow\tp9\fraude-api> try { Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -ContentType "application/json" -Body '{"montant": 1800, "anciennete": 30, "freq_24h": 4}' } catch { $_.Exception.Response.StatusCode.value__ }
+422

@@ -1,0 +1,8 @@
+{
+    "f1_score": 0.7907,
+    "precision": 0.7811,
+    "rappel": 0.8006,
+    "accuracy": 0.7932,
+    "seuil_f1": 0.75,
+    "statut": "accepte"
+}

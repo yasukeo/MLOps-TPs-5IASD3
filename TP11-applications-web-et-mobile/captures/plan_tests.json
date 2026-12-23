@@ -1,0 +1,38 @@
+{
+ "1": [
+  "Fraude probable | Probabilite : 0.8899 | modele 1.0.0 - ref. b83084fc",
+  0.2
+ ],
+ "2": [
+  "Donnees saisies invalides.",
+  0.1
+ ],
+ "7": [
+  "Assurez-vous que cette valeur est supérieure ou égale à 0.01.",
+  "lignes ajoutees au journal : 0"
+ ],
+ "3": [
+  "Application non autorisee.",
+  0.1
+ ],
+ "5": [
+  "Le service ne repond pas, reessayez.",
+  8.2
+ ],
+ "4": [
+  "Pas de connexion au service.",
+  "Service de prediction indisponible, reessayez plus tard."
+ ],
+ "6": [
+  "Pas de connexion au service.",
+  0.2
+ ],
+ "retour": [
+  "Fraude probable | Probabilite : 0.8899 | modele 1.0.0 - ref. 796256a0",
+  0.2
+ ],
+ "8": [
+  "Pas de connexion au service.",
+  0.1
+ ]
+}

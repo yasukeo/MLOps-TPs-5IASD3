@@ -1,0 +1,10 @@
+PS C:\...\MLFlow\tp11-projet\api> docker rm -f fraude-tp11
+fraude-tp11
+
+PS C:\...\MLFlow\tp11-projet\api> docker images fraude-api
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0         ae74a57c6a71        691MB          157MB   U    
+fraude-api:2.0         2aeef85f7bef        691MB          157MB        
+fraude-api:2.1         5dda7dab560a        691MB          157MB        
+fraude-api:securisee   69dda2febe24        691MB          157MB        
+fraude-api:tp11        2c5f7cabf2fa        691MB          157MB

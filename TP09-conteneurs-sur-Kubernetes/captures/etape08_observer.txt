@@ -1,0 +1,41 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> cmd /c "docker logs fraude 2>&1"
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:43522 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43522 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:43522 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+
+PS C:\...\MLFlow\tp9\fraude-api> docker exec fraude python -c "import sklearn; print(sklearn.__version__)"
+1.9.1
+
+PS C:\...\MLFlow\tp9\fraude-api> docker exec fraude ls /app /app/models
+/app:
+api
+models
+requirements.txt
+
+/app/models:
+model.pkl
+
+PS C:\...\MLFlow\tp9\fraude-api> docker stats --no-stream fraude
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O     PIDS
+d9874cf5230b   fraude    0.18%     141.4MiB / 7.412GiB   1.86%     2.61kB / 1.62kB   20.8MB / 0B   32
+
+PS C:\...\MLFlow\tp9\fraude-api> docker stop fraude
+fraude
+
+PS C:\...\MLFlow\tp9\fraude-api> docker ps -a --filter name=fraude
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS                              PORTS     NAMES
+d9874cf5230b   fraude-api:1.0   "uvicorn api.main:ap…"   7 seconds ago   Exited (0) Less than a second ago             fraude
+
+PS C:\...\MLFlow\tp9\fraude-api> docker rm fraude
+fraude
+
+PS C:\...\MLFlow\tp9\fraude-api> docker ps -a --filter name=fraude
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+PS C:\...\MLFlow\tp9\fraude-api> docker images fraude-api
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   ae74a57c6a71        691MB          157MB

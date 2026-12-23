@@ -1,0 +1,19 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl get nodes                                  # 30 s plus tard
+NAME                     STATUS   ROLES           AGE   VERSION
+tp-mlops-control-plane   Ready    control-plane   76s   v1.37.0
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl config current-context
+kind-tp-mlops
+
+PS C:\...\MLFlow\tp9\fraude-api> docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"   # le cluster EST un conteneur Docker
+NAMES                    IMAGE                  STATUS
+tp-mlops-control-plane   kindest/node:v1.37.0   Up About a minute
+
+PS C:\...\MLFlow\tp9\fraude-api> docker exec tp-mlops-control-plane crictl images | Select-String "fraude|IMAGE"   # l'image est dans le noeud
+
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/library/fraude-api                    1.0                  fd4096a00e6c3       157MB
+
+PS C:\...\MLFlow\tp9\fraude-api> docker stats --no-stream --format "table {{.Name}}\t{{.MemUsage}}"
+NAME                     MEM USAGE / LIMIT
+tp-mlops-control-plane   644.2MiB / 7.412GiB

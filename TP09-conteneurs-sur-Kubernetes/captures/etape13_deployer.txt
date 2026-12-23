@@ -1,0 +1,23 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl apply -f k8s/
+deployment.apps/fraude-api created
+service/fraude-api created
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl get pods -w                    # Ctrl+C quand les 2 pods sont en 1/1
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-bzv7l   0/1     Running   0          1s
+fraude-api-7b597b698c-k9g6x   0/1     Running   0          1s
+fraude-api-7b597b698c-k9g6x   1/1     Running   0          11s
+fraude-api-7b597b698c-bzv7l   1/1     Running   0          11s
+fraude-api-7b597b698c-k9g6x   1/1     Running   0          11s
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl get deployments,services,pods
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/fraude-api   2/2     2            2           29s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/fraude-api   ClusterIP   10.96.228.236   <none>        80/TCP    29s
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP   3m54s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/fraude-api-7b597b698c-bzv7l   1/1     Running   0          29s
+pod/fraude-api-7b597b698c-k9g6x   1/1     Running   0          29s

@@ -1,0 +1,23 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> docker images fraude-api:1.0                       # notez l'ID
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   ae74a57c6a71        691MB          157MB
+
+PS C:\...\MLFlow\tp9\fraude-api> docker save -o ..\fraude-api-1.0.tar fraude-api:1.0
+
+
+PS C:\...\MLFlow\tp9\fraude-api> "{0:N0} Mo" -f ((Get-Item ..\fraude-api-1.0.tar).Length / 1MB)
+150 Mo
+
+PS C:\...\MLFlow\tp9\fraude-api> docker rmi fraude-api:1.0
+Untagged: fraude-api:1.0
+Deleted: sha256:ae74a57c6a71fb0f9b5d8b13cd0dc4775f0581b70da8d547a20cbd39a68b43d1
+
+PS C:\...\MLFlow\tp9\fraude-api> docker images fraude-api:1.0                       # l'image a disparu
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+
+PS C:\...\MLFlow\tp9\fraude-api> docker load -i ..\fraude-api-1.0.tar
+Loaded image: fraude-api:1.0
+
+PS C:\...\MLFlow\tp9\fraude-api> docker images fraude-api:1.0                       # meme ID ?
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   ae74a57c6a71        691MB          157MB

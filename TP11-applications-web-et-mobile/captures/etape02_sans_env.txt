@@ -1,0 +1,4 @@
+PS C:\...\MLFlow\tp11-projet\api> python verifier_cors.py
+http://localhost:8081    -> 400  REFUSEE
+http://localhost:8082    -> 400  REFUSEE
+http://localhost:9999    -> 400  REFUSEE

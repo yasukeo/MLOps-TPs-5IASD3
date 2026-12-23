@@ -1,0 +1,26 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl delete -f k8s/
+deployment.apps "fraude-api" deleted from default namespace
+service "fraude-api" deleted from default namespace
+
+PS C:\...\MLFlow\tp9\fraude-api> kind delete cluster --name tp-mlops
+Deleting cluster "tp-mlops" ...
+Deleted nodes: ["tp-mlops-control-plane"]
+
+PS C:\...\MLFlow\tp9\fraude-api> docker rmi fraude-api:2.0 fraude-api:2.1
+Untagged: fraude-api:2.0
+Deleted: sha256:dd6e67245967c6c49829ef31af9004e1e38b28d9bd034f196a0bc0c09edc2f6b
+Untagged: fraude-api:2.1
+Deleted: sha256:1f06501146aee085b08442c4a19ca591018146413c0df1cf7245d005e0330bba
+
+PS C:\...\MLFlow\tp9\fraude-api> Remove-Item ..\fraude-api-1.0.tar
+
+
+PS C:\...\MLFlow\tp9\fraude-api> docker images fraude-api                    # on garde fraude-api:1.0 pour les TP 10 et 12
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   ae74a57c6a71        691MB          157MB
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl config current-context
+error: current-context is not set
+
+PS C:\...\MLFlow\tp9\fraude-api> docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

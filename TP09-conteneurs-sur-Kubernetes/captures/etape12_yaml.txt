@@ -1,0 +1,56 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> Get-Content k8s\deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fraude-api
+spec:
+  replicas: 2                          # nombre de copies souhaitees
+  selector:
+    matchLabels:
+      app: fraude-api                  # les pods geres : ceux qui portent cette etiquette
+  template:                            # modele de chaque pod
+    metadata:
+      labels:
+        app: fraude-api
+    spec:
+      containers:
+        - name: api
+          image: fraude-api:1.0        # l'image construite en partie A
+          imagePullPolicy: IfNotPresent  # image locale, pas de telechargement
+          ports:
+            - containerPort: 8000
+          lifecycle:
+            preStop:                   # avant l'arret : 5 s pour finir les requetes en cours
+              exec:
+                command: ["sleep", "5"]
+          readinessProbe:              # pas de trafic tant que /health ne repond pas
+            httpGet:
+              path: /health
+              port: 8000
+          resources:
+            requests:                  # reserve pour chaque pod
+              cpu: "100m"              # 0,1 coeur
+              memory: "256Mi"
+            limits:                    # plafond a ne pas depasser
+              cpu: "500m"
+              memory: "512Mi"
+
+PS C:\...\MLFlow\tp9\fraude-api> Get-Content k8s\service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: fraude-api                     # nom utilise dans le cluster : http://fraude-api
+spec:
+  selector:
+    app: fraude-api                    # envoie le trafic aux pods qui portent cette etiquette
+  ports:
+    - port: 80                         # port du Service
+      targetPort: 8000                 # port du conteneur
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl apply --dry-run=server -f k8s/          # validation par le cluster, sans rien creer
+deployment.apps/fraude-api created (server dry run)
+service/fraude-api created (server dry run)
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl get deployments,services                # rien n'est encore deploye
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   2m13s

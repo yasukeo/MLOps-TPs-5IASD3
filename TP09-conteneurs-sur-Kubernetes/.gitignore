@@ -1,0 +1,6 @@
+# modele versionne par DVC (TP 4), copie depuis tp8/models
+fraude-api/models/*.pkl
+*.tar
+*.log
+__pycache__/
+conteneurs_arretes.txt

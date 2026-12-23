@@ -1,0 +1,24 @@
+PS C:\...\MLFlow\tp10\tp10-api> python appel.py POST http://localhost:8082/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"394455b0"}
+
+PS C:\...\MLFlow\tp10\tp10-api> docker exec mauvais whoami
+root
+
+PS C:\...\MLFlow\tp10\tp10-api> docker exec mauvais touch models/modele_pirate.pkl
+
+
+PS C:\...\MLFlow\tp10\tp10-api> docker exec mauvais ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Nov 13 11:15 model.pkl
+-rw-r--r-- 1 root root       0 Dec 23 11:55 modele_pirate.pkl
+
+PS C:\...\MLFlow\tp10\tp10-api> docker exec securisee whoami
+app
+
+PS C:\...\MLFlow\tp10\tp10-api> docker exec securisee touch models/modele_pirate.pkl
+touch: cannot touch 'models/modele_pirate.pkl': Permission denied
+
+PS C:\...\MLFlow\tp10\tp10-api> docker exec securisee ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Nov 13 11:15 model.pkl

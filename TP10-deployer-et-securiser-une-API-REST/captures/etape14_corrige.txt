@@ -1,0 +1,6 @@
+PS C:\...\MLFlow\tp10\tp10-api> (Get-Content api\brouillon.py) -replace "debug=True", "debug=False" | Set-Content -Encoding ascii api\brouillon.py
+app = FastAPI(title="Brouillon vulnerable", debug=False)   # FAILLE 6 : erreurs detaillees
+
+PS C:\...\MLFlow\tp10\tp10-api> python attaques/provoquer_erreur.py http://localhost:8001/v1/predict admin
+HTTP 500 - 21 caracteres de reponse
+reponse                 : Internal Server Error

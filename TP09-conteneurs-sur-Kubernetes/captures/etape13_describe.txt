@@ -1,0 +1,20 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> kubectl describe pod fraude-api-7b597b698c-bzv7l       # (fin : Events)
+
+> Events:
+    Type     Reason     Age                From               Message
+    ----     ------     ----               ----               -------
+    Normal   Scheduled  35s                default-scheduler  Successfully assigned default/fraude-api-7b597b698c-bzv7l to tp-mlops-control-plane
+    Normal   Pulled     35s                kubelet            Container image "fraude-api:1.0" already present on machine and can be accessed by the pod
+    Normal   Created    34s                kubelet            Container created
+    Normal   Started    34s                kubelet            Container started
+    Warning  Unhealthy  34s (x2 over 34s)  kubelet            Readiness probe failed: Get "http://10.244.0.5:8000/health": dial tcp 10.244.0.5:8000: connect: 
+connection refused
+
+PS C:\...\MLFlow\tp9\fraude-api> kubectl logs fraude-api-7b597b698c-bzv7l
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.244.0.1:44420 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:35776 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:59846 - "GET /health HTTP/1.1" 200 OK

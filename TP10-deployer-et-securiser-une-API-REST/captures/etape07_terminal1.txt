@@ -1,0 +1,9 @@
+﻿PS C:\...\MLFlow\tp10\tp10-api> uvicorn api.main:app --port 8000 --workers 2
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started parent process [13888]
+INFO:     Started server process [13696]
+INFO:     Started server process [21948]
+INFO:     Waiting for application startup.
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Application startup complete.

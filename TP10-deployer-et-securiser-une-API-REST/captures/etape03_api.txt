@@ -1,0 +1,27 @@
+﻿PS C:\...\MLFlow\tp10\tp10-api> python -c "from api.main import app; print([f'{sorted(r.methods)[0]:4s} {r.path}' for r in app.routes if r.path.startswith(('/h', '/v1'))])"
+['GET  /health', 'GET  /v1/model-info', 'POST /v1/predict']
+
+PS C:\...\MLFlow\tp10\tp10-api> python -c "from api.main import Transaction as T; import json; print(json.dumps({k: {c: v[c] for c in ('type','exclusiveMinimum','minimum','maximum') if c in v} for k, v in T.model_json_schema()['properties'].items()}, indent=1)); print('additionalProperties =', T.model_json_schema().get('additionalProperties'))"
+{
+ "montant": {
+  "type": "number",
+  "exclusiveMinimum": 0,
+  "maximum": 1000000
+ },
+ "anciennete": {
+  "type": "integer",
+  "minimum": 0,
+  "maximum": 600
+ },
+ "freq_24h": {
+  "type": "integer",
+  "minimum": 0,
+  "maximum": 500
+ },
+ "nuit": {
+  "type": "integer",
+  "minimum": 0,
+  "maximum": 1
+ }
+}
+additionalProperties = False

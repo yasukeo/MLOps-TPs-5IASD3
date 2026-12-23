@@ -1,0 +1,24 @@
+﻿PS C:\...\MLFlow\tp9\fraude-api> Get-Content api\main.py -Tail 3       # les lignes "# modification" ont ete retirees
+    X = pd.DataFrame([t.model_dump()])
+    p = float(modele.predict_proba(X)[0, 1])
+    return {"fraude": p > 0.5, "probabilite": round(p, 4), "version": VERSION, "hote": HOTE}
+
+PS C:\...\MLFlow\tp9\fraude-api> Remove-Item Dockerfile.mauvais
+
+
+PS C:\...\MLFlow\tp9\fraude-api> docker rmi fraude-api:1.1 fraude-api:mauvais
+Untagged: fraude-api:1.1
+Deleted: sha256:b9966f7c2fc0eed2193ca60a8206b68a54b06f3ac94f6f08877d263574318c46
+Untagged: fraude-api:mauvais
+Deleted: sha256:3dcd5b48543938da68d3d2c4f4951ef9a8f61115f561525030f8cb97b2e86cd8
+
+PS C:\...\MLFlow\tp9\fraude-api> docker images fraude-api
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   ae74a57c6a71        691MB          157MB
+
+PS C:\...\MLFlow\tp9\fraude-api> Get-ChildItem -Name
+api
+models
+.dockerignore
+Dockerfile
+requirements.txt

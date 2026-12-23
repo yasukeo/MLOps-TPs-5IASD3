@@ -1,0 +1,11 @@
+PS C:\...\MLFlow\tp10\tp10-api> python appel.py GET https://localhost:8443/health
+200 OK
+{"statut":"ok","modele_charge":true}
+
+PS C:\...\MLFlow\tp10\tp10-api> python appel.py POST https://localhost:8443/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"07a59f95"}
+
+PS C:\...\MLFlow\tp10\tp10-api> python appel.py POST http://localhost:8001/v1/predict --cle admin
+200 OK
+{"fraude":true,"probabilite":0.8899}

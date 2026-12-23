@@ -1,0 +1,21 @@
+﻿PS C:\...\MLFlow\tp8> python src/flow_xai.py                              # le modele du TP 3
+11:46:46.873 | INFO    | Flow run 'poetic-junglefowl' - Beginning flow run 'poetic-junglefowl' for flow 'controle-explicabilite'
+11:46:46.889 | INFO    | Flow run 'poetic-junglefowl' - View at http://127.0.0.1:4200/runs/flow-run/9f43bcac-8c41-4397-9042-fe8a88e95aa5
+11:46:48.814 | INFO    | Task run 'expliquer-0f1' - Finished in state Completed()
+11:46:48.833 | INFO    | Task run 'controler-687' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+11:46:48.836 | INFO    | Task run 'controler-687' - explications plausibles : montant en tete (44%)
+11:46:48.840 | INFO    | Task run 'controler-687' - Finished in state Completed()
+11:46:48.907 | INFO    | Flow run 'poetic-junglefowl' - Finished in state Completed()
+
+PS C:\...\MLFlow\tp8> python src/flow_xai.py models/model_fuite.pkl data/transactions_fuite.csv
+11:46:57.354 | INFO    | Flow run 'advanced-earthworm' - Beginning flow run 'advanced-earthworm' for flow 'controle-explicabilite'
+11:46:57.372 | INFO    | Flow run 'advanced-earthworm' - View at http://127.0.0.1:4200/runs/flow-run/832f42c8-eb29-4620-abd8-f55cb9f9c932
+11:46:59.222 | INFO    | Task run 'expliquer-673' - Finished in state Completed()
+11:46:59.231 | INFO    | Task run 'controler-f45' - importances : statut_enquete 0.754, montant 0.285, nuit 0.056, anciennete 0.046, freq_24h 0.045
+11:46:59.234 | ERROR   | Task run 'controler-f45' - Task run failed with exception: ValueError("variables non autorisees : ['statut_enquete']")
+ValueError: variables non autorisees : ['statut_enquete']
+11:46:59.284 | ERROR   | Task run 'controler-f45' - Finished in state Failed("Task run encountered an exception ValueError: variables non autorisees : ['statut_enquete']")
+11:46:59.287 | ERROR   | Flow run 'advanced-earthworm' - Encountered exception during execution: ValueError("variables non autorisees : ['statut_enquete']")
+ValueError: variables non autorisees : ['statut_enquete']
+11:46:59.367 | INFO    | Flow run 'advanced-earthworm' - Finished in state Failed("Flow run encountered an exception: ValueError: variables non autorisees : ['statut_enquete']")
+ValueError: variables non autorisees : ['statut_enquete']

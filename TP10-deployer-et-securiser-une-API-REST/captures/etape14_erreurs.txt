@@ -1,0 +1,10 @@
+PS C:\...\MLFlow\tp10\tp10-api> python attaques/provoquer_erreur.py http://localhost:8001/v1/predict admin
+HTTP 500 - 5559 caracteres de reponse
+chemin et ligne du code : File "C:\Users\yasukeo\Desktop\MLFlow\tp10\tp10-api\api\brouillon.py", line 22, in predict
+instruction fautive     : p = float(modele.predict_proba(X)[0, 1])
+bibliotheques visibles  : anyio, fastapi, pandas, sklearn, starlette
+derniere ligne          : ValueError: could not convert string to float: 'abc'
+
+PS C:\...\MLFlow\tp10\tp10-api> python attaques/provoquer_erreur.py https://localhost:8443/v1/predict $CLE
+HTTP 422 - 151 caracteres de reponse
+reponse                 : {"detail":[{"type":"float_parsing","loc":["body","montant"],"msg":"Input should be a valid number, unable to parse string as a number","input":"abc"}]
